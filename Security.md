@@ -7,11 +7,11 @@ De NPM package Validator zorgt voor de controle van input in een formulier. Door
 
 In de functie voor het registreren van een gebruiker:  
 
-'''javascript
+```javascript
 const validator = require('validator')
 //First testing with validator
 if (validator.isEmail(user.email)){
 console.log("this is an email")
 } else {
 console.log("this is not an email")
-}'''
+}```
