@@ -3,7 +3,7 @@
 ## Code standaarden 
 In ons project hebben wij een aantal code standaarden afgesproken. Zo zullen wij **geen** gebruik maken van een semicolon. 
 
-Voor error afhandeling gaan wij gebruiken maken van try & catch. Dit zodat we geen callback hell krijgen. (HIER VOEG IK NOG MEER TOE)
+Voor error afhandeling gaan wij gebruiken maken van try & catch. Dit zodat we geen callback hell krijgen.
 ```js
  try {
             await user.save()
