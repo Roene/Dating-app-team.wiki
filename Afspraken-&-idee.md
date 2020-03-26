@@ -24,4 +24,7 @@ Ook zullen wij gebruik gaan maken van arrow functions
 
 Daarnaast gaan we onze index.js zo clean mogelijk houden door gebruik te maken van verschillende routes. Deze routes zijn terug te vinden in de map **routes**.
 
-## Concept
+We hebben een master branch waarop we als we klaar zijn de live code zetten. Daarnaast hebben we een development branch, vanaf deze branch werken we en maken we de feature branches aan. De feature branches worden als volgt genoemd _feature/featurenaam_.
+
+# Concept
+De gebruiker kiest vanuit een lijst met 100 games die worden opgehaald uit een API, zijn of haar favoriete game. Op basis van favoriete game worden de gebruikers gematcht. 
