@@ -50,8 +50,6 @@ Dit zijn de functionaliteiten die wij in de applicatie willen hebben. Dit is op 
 * De gebruiker moet kunnen uitloggen**(M)**
 * De applicatie moet beveiligd zijn tegen brute force aanvallen.**(M)**
 * De applicatie moet beveiligd zijn tegen Cross-site scripting.**(M)**
+* Als de gebruiker niet is ingelogd mag deze bepaalde pagina's niet zien.**(S)**
 * Er moet een dynamische filter zijn zodat de gebruiker kan zoeken in zijn of haar matches.**(C)**
 * De gebruiker moet met 1 of meerdere personen kunnen chatten in de applicatie.**(W)**
-* Registreren **(M)**
-* Registreren **(M)**
-* Registreren **(M)**
