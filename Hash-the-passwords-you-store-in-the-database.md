@@ -9,15 +9,25 @@ Maar dit lost helaas nog niet alles op. Hashes zijn terug te rekenen met de Rain
 Natuurlijk is het ook altijd de verantwoordelijkheid van de gebruiker om een goed wachtwoord te kiezen met verschillende karakters, hoofdletters en speciale tekens. 
 
 ## Hash algoritmes 
+### Wat is een algoritme
+Een algoritme is een serie instructies voor het uitvoeren van een berekening, waarbij de invoer na een bepaald aantal stappen een bepaalde uitvoer heeft. Een metafoor hiervoor is een recept: met een aantal ingrediënten maak je een gerecht, de beschrijving die de bereidingswijze uitlegt is hierbij het algoritme.
+
+### Verschillende algoritmes
+Er zijn verschillende hash algoritmes, hieronder staan de bekendste : 
+
 **MD5**
+Komt uit 1991 en wordt veel gebruikt om de integriteit van bestanden te controleren. In 1996 werd er een fout ontdekt, dit was geen ernstige fout maar vanaf toen is er wel aangeraden om SHA-1 te gebruiken.
 
 **SHA-1**
+Komt uit 1995 en is een cryptografische hashfunctie en ontworpen door de National Security Agency (NSA). In totaal zijn er 4 SHA algoritmes. SHA-0 was te kwetsbaar en is vervangen door SHA-1. SHA-1 is het meest gebruikte SHA algoritme. In theorie is SHA-1 te met voldoende rekenkracht te kraken, daarom zal SHA-1 in de toekomst niet meer bruikbaar zijn omdat de rekenkracht van de computers hard groeit. 
 
 **SHA-2**
 
-**SHA-2**
+
+**SHA-3**
 
 ## NPM packages
 
 ## Bronnen
 * [Hoe werkt encryptie en hashing?](https://www.byte.nl/kennisbank/onderhoud/gegevens-beveiligen-met-encryptie-en-hashing) geraadpleegd op 30-3-2020
+* https://www.sslcertificaten.nl/support/Terminologie/Algoritmes
