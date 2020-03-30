@@ -47,6 +47,36 @@ is een andere cryptografische KDF-functie, ouder dan Scrypt, en is minder resist
 ### Mijn keuze
 Ik heb gekozen om gebruik te maken van bcrypt. Ondanks dat bcrypt ouder is wordt het wel nog steeds als meest gebruikt van deze 3 packages. Dat is zowel op de GitHub te zien als bij de wekelijkse downloads op NPM. Ook voor het configureren is bcrypt redelijk eenvoudig te configureren. Verschillende andere bronnen raden ook bcrypt aan, als je googled op `nodejs password hashing` dan kom je op de 1e pagina vrijwel alleen maar bcrypt tegen. Op basis van het gebruik en de community heb ik dus de keuze gemaakt. In combinatie met wat mijn teamgenoot Jelmer doet voor de security zou onze applicatie goed beveiligd moeten zijn.
 
+## In praktijk
+Er wordt gebruik gemaakt van Mongoose en dus wordt er gebruik gemaakt van een model. Dit is terug te vinden in de map **models/User.js**.
+Hier wordt het wachtwoord dat wordt opgeslagen in de database gehashed.
+```js
+// This code is running bevore we save the object to the database. Here we hash the password with the package bcrypt.
+userSchema.pre('save', async function (next) {
+    const user = this
+    if(user.isModified('password')){
+        user.password = await bcrypt.hash(user.password, 8)
+    }
+    next()
+})
+```
+Als de gebruiker wil inloggen moet de gebruiker een email en wachtwoord invullen in het formulier. Vervolgens word in er opgezocht of de ingevulde email bestaat. Bestaat de ingevulde email dan wordt er gekeken of het ingevulde wachtwoord overeen komt met de hash in het wachtwoord. Dit gebeurd ook in de **models/User.js**.
+```js
+// Here we search for the User we expext 2 parameters email & password. First search for the user by email, if we can't find it throw an error.
+// If it is found we compare the password with the hashed password in the database.
+userSchema.statics.findByCredentials = async (email, password) => {
+    const user = await User.findOne({ email })
+    if (!user) {
+        throw new Error({ error: 'Geen geldig emailadres gevonden in de database' })
+    }
+    const isPasswordMatch = await bcrypt.compare(password, user.password)
+    if (!isPasswordMatch) {
+        throw new Error({ error: 'Wachtwoord klopt niet' })
+    }
+    return user
+}
+```
+
 ## Bronnen
 * [Hoe werkt encryptie en hashing?](https://www.byte.nl/kennisbank/onderhoud/gegevens-beveiligen-met-encryptie-en-hashing) geraadpleegd op 30-3-2020.
 * [Algoritmes](https://www.sslcertificaten.nl/support/Terminologie/Algoritmes) geraadpleegd op 30-3-2020.
