@@ -28,7 +28,26 @@ In 2005 zijn er een aantal beveiligingsgebreken gevonden SHA-1. Daarom werd de r
 SHA-3 komt uit 2012 en is niet uitgekomen met de bedoeling om SHA-2 te vervangen omdat er nog geen succesvolle aanvallen zijn uitgevoerd. Wel was er vraag naar een andere hashfunctie en dat is SHA-3 geworden. 
 
 ## NPM packages
+Op NPM heb je verschillende packages om wachtwoorden te hashen, als je zoekt op de term password hash krijg je 13 pagina's met resultaten terug: [password hash](https://www.npmjs.com/search?q=password%20hash).
+
+Er zijn 3 bekendere packages die gebruikt worden voor het hashen. 
+
+[Argon2](https://www.npmjs.com/package/argon2)
+Argon 2 is een moderne ASIC-resistente en GPU-resistente veilige sleutelafleidingsfunctie. Het heeft een betere weerstand tegen het kraken van wachtwoorden (indien correct geconfigureerd) dan PBKDF2, Bcrypt en Scrypt (voor vergelijkbare configuratieparameters voor CPU- en RAM-gebruik). Waar ik eerder tegen aanliep met het gebruik van Argon2 is dat ik het niet geïnstalleerd kreeg op Bash on Ubuntu On Windows. 
+[Argon2 Github](https://github.com/ranisalt/node-argon2)
+
+[Scrypt](https://www.npmjs.com/package/scrypt)
+Scrypt is een sterke cryptografische sleutelafleidingsfunctie (KDF). Het is geheugenintensief en ontworpen om GPU-, ASIC- en FPGA-aanvallen (zeer efficiënte hardware voor het kraken van wachtwoorden) te voorkomen
+[Scrypt Github](https://github.com/barrysteyn/node-scrypt)
+
+[Bcrypt](https://www.npmjs.com/package/bcrypt)
+Bcrypt is een andere cryptografische KDF-functie, ouder dan Scrypt, en is minder resistent tegen ASIC- en GPU-aanvallen. Het biedt configureerbare iteraties, maar gebruikt constant geheugen, dus het is gemakkelijker om hardwareversnelde wachtwoordkrakers te bouwen.
+[Bcrypt Github](https://github.com/kelektiv/node.bcrypt.js)
+
+### Mijn keuze
+Ik heb gekozen om gebruik te maken van bcrypt. Ondanks dat bcrypt ouder is wordt het wel nog steeds als meest gebruikt van deze 3 packages. Dat is zowel op de GitHub te zien als bij de wekelijkse downloads op NPM. Ook voor het configureren is bcrypt redelijk eenvoudig te configureren. Verschillende andere bronnen raden ook bcrypt aan, als je googled op `nodejs password hashing` dan kom je op de 1e pagina vrijwel alleen maar bcrypt tegen. Op basis van het gebruik en de community heb ik dus de keuze gemaakt. In combinatie met wat mijn teamgenoot Jelmer doet voor de security zou onze applicatie goed beveiligd moeten zijn.
 
 ## Bronnen
-* [Hoe werkt encryptie en hashing?](https://www.byte.nl/kennisbank/onderhoud/gegevens-beveiligen-met-encryptie-en-hashing) geraadpleegd op 30-3-2020
-* https://www.sslcertificaten.nl/support/Terminologie/Algoritmes
+* [Hoe werkt encryptie en hashing?](https://www.byte.nl/kennisbank/onderhoud/gegevens-beveiligen-met-encryptie-en-hashing) geraadpleegd op 30-3-2020.
+* [Algoritmes](https://www.sslcertificaten.nl/support/Terminologie/Algoritmes) geraadpleegd op 30-3-2020.
+* [Practical Cryptography for Developers](https://cryptobook.nakov.com/mac-and-key-derivation/bcrypt) geraadpleegd op 30-3-2020
