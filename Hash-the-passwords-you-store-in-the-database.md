@@ -33,15 +33,15 @@ Op NPM heb je verschillende packages om wachtwoorden te hashen, als je zoekt op 
 Er zijn 3 bekendere packages die gebruikt worden voor het hashen. 
 
 [Argon2](https://www.npmjs.com/package/argon2)
-Argon 2 is een moderne ASIC-resistente en GPU-resistente veilige sleutelafleidingsfunctie. Het heeft een betere weerstand tegen het kraken van wachtwoorden (indien correct geconfigureerd) dan PBKDF2, Bcrypt en Scrypt (voor vergelijkbare configuratieparameters voor CPU- en RAM-gebruik). Waar ik eerder tegen aanliep met het gebruik van Argon2 is dat ik het niet geïnstalleerd kreeg op Bash on Ubuntu On Windows. 
+is een moderne ASIC-resistente en GPU-resistente veilige sleutelafleidingsfunctie. Het heeft een betere weerstand tegen het kraken van wachtwoorden (indien correct geconfigureerd) dan PBKDF2, Bcrypt en Scrypt (voor vergelijkbare configuratieparameters voor CPU- en RAM-gebruik). Waar ik eerder tegen aanliep met het gebruik van Argon2 is dat ik het niet geïnstalleerd kreeg op Bash on Ubuntu On Windows. 
 [Argon2 Github](https://github.com/ranisalt/node-argon2)
 
 [Scrypt](https://www.npmjs.com/package/scrypt)
-Scrypt is een sterke cryptografische sleutelafleidingsfunctie (KDF). Het is geheugenintensief en ontworpen om GPU-, ASIC- en FPGA-aanvallen (zeer efficiënte hardware voor het kraken van wachtwoorden) te voorkomen
+is een sterke cryptografische sleutelafleidingsfunctie (KDF). Het is geheugenintensief en ontworpen om GPU-, ASIC- en FPGA-aanvallen (zeer efficiënte hardware voor het kraken van wachtwoorden) te voorkomen
 [Scrypt Github](https://github.com/barrysteyn/node-scrypt)
 
 [Bcrypt](https://www.npmjs.com/package/bcrypt)
-Bcrypt is een andere cryptografische KDF-functie, ouder dan Scrypt, en is minder resistent tegen ASIC- en GPU-aanvallen. Het biedt configureerbare iteraties, maar gebruikt constant geheugen, dus het is gemakkelijker om hardwareversnelde wachtwoordkrakers te bouwen.
+is een andere cryptografische KDF-functie, ouder dan Scrypt, en is minder resistent tegen ASIC- en GPU-aanvallen. Het biedt configureerbare iteraties, maar gebruikt constant geheugen, dus het is gemakkelijker om hardwareversnelde wachtwoordkrakers te bouwen.
 [Bcrypt Github](https://github.com/kelektiv/node.bcrypt.js)
 
 ### Mijn keuze
