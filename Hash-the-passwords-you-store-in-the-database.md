@@ -22,9 +22,10 @@ Komt uit 1991 en wordt veel gebruikt om de integriteit van bestanden te controle
 Komt uit 1995 en is een cryptografische hashfunctie en ontworpen door de National Security Agency (NSA). In totaal zijn er 4 SHA algoritmes. SHA-0 was te kwetsbaar en is vervangen door SHA-1. SHA-1 is het meest gebruikte SHA algoritme. In theorie is SHA-1 te met voldoende rekenkracht te kraken, daarom zal SHA-1 in de toekomst niet meer bruikbaar zijn omdat de rekenkracht van de computers hard groeit. 
 
 **SHA-2**
-
+In 2005 zijn er een aantal beveiligingsgebreken gevonden SHA-1. Daarom werd de roep naar een verbeterd algoritme groter, SHA-2 werd in het leven gebracht. SHA-2 is op sommige punten te vergelijken met SHA-1. Vanaf 2017 support Microsoft ook geen SHA-1 SSL certificaten meer. 
 
 **SHA-3**
+SHA-3 komt uit 2012 en is niet uitgekomen met de bedoeling om SHA-2 te vervangen omdat er nog geen succesvolle aanvallen zijn uitgevoerd. Wel was er vraag naar een andere hashfunctie en dat is SHA-3 geworden. 
 
 ## NPM packages
 
