@@ -1,5 +1,19 @@
 # Security
 
+## Owasp
+Owasp is een organisatie die zich richt op application security.   
+Owasp in eigen woorden: "The Open Web Application Security Project (OWASP) is a nonprofit foundation that works to improve the security of software."
+
+Owasp is een bron van informatie over onveiligheden met verschillende code, zo ook NodeJS. Wanneer je werkt aan de veiligheid van een app of website is [Owasp](https://www.owasp.org) een goed punt om te beginnen. Hier vind je namelijk de laatst bij hun bekende onveiligheden en die van het verleden. Daarnaast biedt het tools, trainingen en is er een community actief om informatie van te winnen.
+
+Voor de beveiliging van onze website hebben we een aantal packages gebruikt om veel voorkomende security flaws dicht te timmeren.   
+
++ Validator.js om input te valideren op juiste opbouw.
++ rate-limiter om het aantal verzoeken per IP--adres te reduceren
++ Helmet om de headers in te stellen en/of te verbergen
++ 
+
+
 ## Validator.js
 
 De NPM package Validator zorgt voor de controle van input in een formulier. Door de validatie kunnen geen schadelijke scripts als input worden ingestuurd.
