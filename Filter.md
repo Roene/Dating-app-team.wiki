@@ -56,6 +56,11 @@ Als alle keys zijn omgezet naar gewenste waarden of zijn verwijderd uit de array
           break
 }})
 ```
+
+Wanneer we de zoekwaarden hebben omgezet naar waarden die acceptabel zijn of verwijderd, om ongewenste verzoeken te voorkomen gaan we de gebruikers ophalen uit de database. Met de mongoose Object.find(searchValue}) functie sturen we een verzoek naar de MongoDB om alle gebruikers die overeenkomen met de zoekvraag terug te geven. Deze stoppen we in het object users.
+
+Wanneer dit is gebeurd. Kan het hele pakketje worden verzonden naar de client. De search.ejs pagina wordt gerendered met de waarde users.
+
 ```Javascript
       users = User.find(searchValue)
 
