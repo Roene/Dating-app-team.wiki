@@ -42,7 +42,7 @@ Vervolgens gaan we de ingegeven waarden controleren en omzetten naar bruikbare w
 
 Als alle keys zijn omgezet naar gewenste waarden of zijn verwijderd uit de array, gaan we kijken naar de values. Wanneer deze undefined, null of Not a Number is, mogen ze uit het searchValue object worden verwijderd.
 
-``javascript
+``Javascript
         switch(searchValue[key]){
           case '' :
           case undefined :
