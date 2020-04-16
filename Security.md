@@ -8,9 +8,9 @@ Owasp is een bron van informatie over onveiligheden met verschillende code, zo o
 
 Voor de beveiliging van onze website hebben we een aantal packages gebruikt om veel voorkomende security flaws dicht te timmeren.   
 
-+ rate-limiter om het aantal verzoeken per IP--adres te reduceren
-+ Helmet om de headers in te stellen en/of te verbergen
-+ Validator.js om input te valideren op juiste opbouw.
++ [Express-rate-limiter](https://github.com/Roene/Dating-app-team/wiki/Security#express-rate-limit) om het aantal verzoeken per IP--adres te reduceren
++ [Helmet](https://github.com/Roene/Dating-app-team/wiki/Security#helmet) om de headers in te stellen en/of te verbergen
++ [Validator.js](https://github.com/Roene/Dating-app-team/wiki/Security#validatorjs) om input te valideren op juiste opbouw.
 
 ## Linked-In Learning 
 
