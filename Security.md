@@ -13,6 +13,7 @@ Voor de beveiliging van onze website hebben we een aantal packages gebruikt om v
 + Validator.js om input te valideren op juiste opbouw.
 
 ## Express-rate-limit
+[NPM package Express-rate-limit](https://www.npmjs.com/package/express-rate-limit)
 Voor het voorkomen van een DOS aanval is met het NPM-pakket express-rate-limit een maximum aantal requests gesteld. Het aantal staat zoals in het voorbeeld hieronder op 100 per 15 minuten voor alle requests. We zouden dit nog uit kunnen bouwen naar aantal specifieke request, als aantal accountregistraties per tijdsperiode.
 
 ```Javascript
@@ -32,10 +33,30 @@ Note voor deployment:
 ```
 
 ## Helmet
+[NPM Package Helmet](https://github.com/helmetjs/helmet)
 
-Helmet helpt bij de beveiliging van de server. Wij hebben Helmet ingezet om HTTP-headers aan te passen en om de featurePolicy en de referrerPolicy aan te passen.
+Helmet helpt bij de beveiliging van de server. Wij hebben Helmet ingezet om HTTP-headers aan te passen. Helmet past als default de volgende headers aan:
+
++ dnsPrefetchControl
++ frameguard
++ hidePoweredBy
++ hsts
++ ieNoOpen
++ noSniff
++ xssFilter
+
+Daarnaast hebben we de volgende headers aangepast:
++ featurePolicy
++ referrerPolicy 
+
+### Voorbeeld Http-headers
+
+`X-Powered-By : Express` is verwijderd uit de headers. Dit is om te voorkomen dat ongewenste gasten een Express-specifieke aanval kunnen plegen. Door deze header te verbergen geef je niet meteen cadeau dat je website is gebouwd met Express.
 
 ### featurePolicy
+
+Met de featurePolicy-header worden de sensoren in je computer toegestaan of juist geweigerd. Zo hebben we de camera en de microfoon zo ingesteld dat enkel onze server deze eventueel kan gebruiken ('self'). Wie weet wordt dit nog een onderdeel van de site. B.v. Geolocation, midi, usb, gyroscope hebben we nu geen aanleiding toe dat deze gebruikt gaan worden en zijn uitgezet om te gebruiken. Self en None betekent ook dat een derde partij geen gebruik kan maken van deze features, mochten we een derde partij nodig hebben voor ons verdienmodel (b.v. adds).
+
 ```Javascript
 .use(helmet.featurePolicy({
     features: {
@@ -52,6 +73,12 @@ Helmet helpt bij de beveiliging van de server. Wij hebben Helmet ingezet om HTTP
 ```
 
 ### referrerPolicy
+Bron: [referrer-policy-header](https://www.w3.org/TR/referrer-policy/#referrer-policy-header)    
+_In de volgende alinea gaan we ervan uit dat onze URL Aite.nl wordt._  
+De referrerPolicy geeft een volgende website aan waar je vandaan komt. Als ik in Aite.nl naar wikipedia ga. Dan ziet de server van wikipedia `Referer: Aite.nl`. Dit is niet altijd gewenst en helemaal niet wanneer de ID's of andere waarden in de URL worden meegegeven. 
+
+Onze referrerPolicy is gezet naar: strict-origin-when-cross-origin. Dit zorgt ervoor dat enkel Aite.nl wordt getoond aan betrouwbare domeinen. Deze wordt gecontroleerd met een TLS protocol.
+
 ```javascript
   .use(helmet.referrerPolicy({
     policy: 'strict-origin-when-cross-origin'
@@ -59,7 +86,7 @@ Helmet helpt bij de beveiliging van de server. Wij hebben Helmet ingezet om HTTP
 ```
 
 ## Validator.js
-
+[NPM package Validator](https://www.npmjs.com/package/validator)
 De NPM package Validator zorgt voor de controle van input in een formulier. Door de validatie kunnen geen schadelijke scripts als input worden ingestuurd.
 
 ## Eerste test
