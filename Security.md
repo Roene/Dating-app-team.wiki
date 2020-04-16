@@ -8,11 +8,48 @@ Owasp is een bron van informatie over onveiligheden met verschillende code, zo o
 
 Voor de beveiliging van onze website hebben we een aantal packages gebruikt om veel voorkomende security flaws dicht te timmeren.   
 
-+ Validator.js om input te valideren op juiste opbouw.
 + rate-limiter om het aantal verzoeken per IP--adres te reduceren
 + Helmet om de headers in te stellen en/of te verbergen
-+ 
++ Validator.js om input te valideren op juiste opbouw.
 
+## Express-rate-limit
+Voor het voorkomen van een DOS aanval is met het NPM-pakket express-rate-limit een maximum aantal requests gesteld. Het aantal staat zoals in het voorbeeld hieronder op 100 per 15 minuten voor alle requests. We zouden dit nog uit kunnen bouwen naar aantal specifieke request, als aantal accountregistraties per tijdsperiode.
+
+```Javascript
+const rateLimit     = require("express-rate-limit")
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, //Limit to 100 each IP adres
+  message: "Teveel request vanaf dit adres"
+})
+```
+
+Note voor deployment: 
+```javascript
+// Enable if you're behind a reverse proxy (Heroku, Bluemix, AWS ELB, Nginx, etc)
+// see https://expressjs.com/en/guide/behind-proxies.html
+// app.set('trust proxy', 1)
+```
+
+## Helmet
+
+Helmet helpt bij de beveiliging van de server. Wij hebben Helmet ingezet om HTTP-headers aan te passen en om de featurePolicy en de referrerPolicy aan te passen.
+
+### featurePolicy
+```Javascript
+.use(helmet.featurePolicy({
+    features: {
+      camera: ["'self'"],
+      geolocation: ["'none'"],
+      midi: ["'none'"],
+      usb: ["'none'"],
+      magnetometer: ["'none'"],
+      pictureInPicture: ["'self'"],
+      accelerometer: ["'none'"],
+      gyroscope: ["'none'"],
+      microphone: ["'self'"]
+    }
+```
 
 ## Validator.js
 
@@ -33,21 +70,4 @@ console.log("this is not an email")
 }
 ```
 
-# Express-rate-limit
-Voor het voorkomen van een DOS aanval is met het NPM-pakket express-rate-limit een maximum aantal requests gesteld. Het aantal staat zoals in het voorbeeld hieronder op 100 per 15 minuten voor alle requests. We zouden dit nog uit kunnen bouwen naar aantal specifieke request, als aantal accountregistraties per tijdsperiode.
-
-```Javascript
-const rateLimit     = require("express-rate-limit")
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, //Limit to 100 each IP adres
-  message: "Teveel request vanaf dit adres"
-})
-```
-
-Note voor deployment: 
-```javascript
-// Enable if you're behind a reverse proxy (Heroku, Bluemix, AWS ELB, Nginx, etc)
-// see https://expressjs.com/en/guide/behind-proxies.html
-// app.set('trust proxy', 1)
-```
+Bovenstaande code is een voorbeeld van het controleren van een waarde. Op dit moment i.v.m. tijd is deze validator niet verder uitgewerkt. Het is wel werkend en er zou eventueel een feedbackloop kunnen worden geïntegreerd op het registreerformulier. Het formulier controleert nu aan de voorzijde met `type=email` of een email is ingevuld. Dit is via de inspector gemakkelijk aan te passen, waardoor andere waarden in te vullen zijn. Door validator uit te werken kan de gegeven input worden gecontroleerd op verschillende waarde-eigenschappen.
