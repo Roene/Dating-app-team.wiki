@@ -33,7 +33,7 @@ Note voor deployment:
 ```
 
 ## Helmet
-[NPM Package Helmet](https://github.com/helmetjs/helmet)
+[NPM Package Helmet](https://github.com/helmetjs/helmet)  
 
 Helmet helpt bij de beveiliging van de server. Wij hebben Helmet ingezet om HTTP-headers aan te passen. Helmet past als default de volgende headers aan:
 
@@ -73,7 +73,7 @@ Met de featurePolicy-header worden de sensoren in je computer toegestaan of juis
 ```
 
 ### referrerPolicy
-Bron: [referrer-policy-header](https://www.w3.org/TR/referrer-policy/#referrer-policy-header)    
+Bron: [referrer-policy-header](https://www.w3.org/TR/referrer-policy/#referrer-policy-header)      
 _In de volgende alinea gaan we ervan uit dat onze URL Aite.nl wordt._  
 De referrerPolicy geeft een volgende website aan waar je vandaan komt. Als ik in Aite.nl naar wikipedia ga. Dan ziet de server van wikipedia `Referer: Aite.nl`. Dit is niet altijd gewenst en helemaal niet wanneer de ID's of andere waarden in de URL worden meegegeven. 
 
