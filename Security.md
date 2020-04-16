@@ -51,6 +51,13 @@ Helmet helpt bij de beveiliging van de server. Wij hebben Helmet ingezet om HTTP
     }
 ```
 
+### referrerPolicy
+```javascript
+  .use(helmet.referrerPolicy({
+    policy: 'strict-origin-when-cross-origin'
+  }))
+```
+
 ## Validator.js
 
 De NPM package Validator zorgt voor de controle van input in een formulier. Door de validatie kunnen geen schadelijke scripts als input worden ingestuurd.
