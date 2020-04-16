@@ -27,7 +27,7 @@ Dit gaf mij handvatten om te beginnen met de beveiliging van onze site. Onder an
 + Server-side injection  
 
 ## Express-rate-limit
-[NPM package Express-rate-limit](https://www.npmjs.com/package/express-rate-limit)
+[NPM package Express-rate-limit](https://www.npmjs.com/package/express-rate-limit)  
 Voor het voorkomen van een DOS aanval is met het NPM-pakket express-rate-limit een maximum aantal requests gesteld. Het aantal staat zoals in het voorbeeld hieronder op 100 per 15 minuten voor alle requests. We zouden dit nog uit kunnen bouwen naar aantal specifieke request, als aantal accountregistraties per tijdsperiode.
 
 ```Javascript
@@ -100,7 +100,7 @@ Onze referrerPolicy is gezet naar: strict-origin-when-cross-origin. Dit zorgt er
 ```
 
 ## Validator.js
-[NPM package Validator](https://www.npmjs.com/package/validator)
+[NPM package Validator](https://www.npmjs.com/package/validator)  
 De NPM package Validator zorgt voor de controle van input in een formulier. Door de validatie kunnen geen schadelijke scripts als input worden ingestuurd.
 
 ### Eerste test
